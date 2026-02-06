@@ -576,7 +576,7 @@ async function startRoulette() {
   }, 100);
 }
 
-// Confetti 효과
+// Confetti 효과 - 화면 전체에서 폭발
 function launchConfetti() {
   const canvas = document.getElementById('confettiCanvas');
   const ctx = canvas.getContext('2d');
@@ -584,19 +584,26 @@ function launchConfetti() {
   canvas.height = window.innerHeight;
 
   const confetti = [];
-  const colors = ['#ff6b35', '#667eea', '#764ba2', '#f093fb', '#f5576c', '#4facfe', '#43e97b'];
+  const colors = ['#ff6b35', '#667eea', '#764ba2', '#f093fb', '#f5576c', '#4facfe', '#43e97b', '#ffd700'];
 
-  // Create confetti particles
-  for (let i = 0; i < 150; i++) {
+  // 화면 전체에서 폭발하는 confetti
+  for (let i = 0; i < 200; i++) {
+    const centerX = canvas.width / 2;
+    const centerY = canvas.height / 2;
+    const angle = Math.random() * Math.PI * 2;
+    const velocity = Math.random() * 15 + 5;
+
     confetti.push({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height - canvas.height,
-      r: Math.random() * 6 + 4,
-      d: Math.random() * 150,
+      x: centerX + (Math.random() - 0.5) * 100,
+      y: centerY + (Math.random() - 0.5) * 100,
+      vx: Math.cos(angle) * velocity,
+      vy: Math.sin(angle) * velocity - 5,
+      r: Math.random() * 8 + 4,
       color: colors[Math.floor(Math.random() * colors.length)],
-      tilt: Math.random() * 10 - 10,
-      tiltAngle: 0,
-      tiltAngleIncrement: Math.random() * 0.07 + 0.05
+      rotation: Math.random() * 360,
+      rotationSpeed: (Math.random() - 0.5) * 10,
+      gravity: 0.3,
+      opacity: 1
     });
   }
 
@@ -604,25 +611,28 @@ function launchConfetti() {
   function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    confetti.forEach((c, i) => {
-      ctx.beginPath();
-      ctx.lineWidth = c.r;
-      ctx.strokeStyle = c.color;
-      ctx.moveTo(c.x + c.tilt + c.r / 2, c.y);
-      ctx.lineTo(c.x + c.tilt, c.y + c.tilt + c.r / 2);
-      ctx.stroke();
+    confetti.forEach((c) => {
+      ctx.save();
+      ctx.translate(c.x, c.y);
+      ctx.rotate(c.rotation * Math.PI / 180);
+      ctx.globalAlpha = c.opacity;
 
-      c.y += (Math.cos(c.d) + 3 + c.r / 2) * 0.8;
-      c.tilt = Math.sin(c.tiltAngle) * 15;
-      c.tiltAngle += c.tiltAngleIncrement;
+      // 사각형 confetti
+      ctx.fillStyle = c.color;
+      ctx.fillRect(-c.r / 2, -c.r / 2, c.r, c.r * 0.6);
 
-      if (c.y > canvas.height) {
-        confetti[i] = {
-          ...c,
-          x: Math.random() * canvas.width,
-          y: -20,
-          tilt: Math.random() * 10 - 10
-        };
+      ctx.restore();
+
+      // 물리 업데이트
+      c.x += c.vx;
+      c.y += c.vy;
+      c.vy += c.gravity;
+      c.vx *= 0.99;
+      c.rotation += c.rotationSpeed;
+
+      // 서서히 사라짐
+      if (c.y > canvas.height * 0.7) {
+        c.opacity -= 0.02;
       }
     });
 
@@ -631,7 +641,7 @@ function launchConfetti() {
 
   draw();
 
-  // Stop after 3 seconds
+  // 3초 후 정리
   setTimeout(() => {
     cancelAnimationFrame(animationFrame);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
