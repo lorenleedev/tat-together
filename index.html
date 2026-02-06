@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>텟어텟 - 함께 주문하기</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>☕ 텟어텟</h1>
+      <p class="subtitle">팀원들과 함께 주문하기</p>
+    </header>
+
+    <main>
+      <form id="createOrderForm" class="create-form">
+        <div class="form-group">
+          <label>마감 시간</label>
+          <div class="deadline-options">
+            <button type="button" class="deadline-btn" onclick="setDeadlineMinutes(10)">10분 뒤</button>
+            <button type="button" class="deadline-btn" onclick="setDeadlineMinutes(20)">20분 뒤</button>
+            <button type="button" class="deadline-btn" onclick="setDeadlineMinutes(30)">30분 뒤</button>
+            <button type="button" class="deadline-btn" onclick="setDeadlineMinutes(60)">1시간 뒤</button>
+          </div>
+          <input type="datetime-local" id="deadline" class="deadline-custom">
+          <p id="deadlinePreview" class="deadline-preview"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary">주문 시작하기</button>
+      </form>
+    </main>
+
+    <footer>
+      <p>텟어텟 강남점 주문 모으기</p>
+    </footer>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

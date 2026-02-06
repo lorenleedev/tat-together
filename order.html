@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>텟어텟 - 주문하기</title>
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+  <div class="container">
+    <header class="order-header">
+      <a href="/" class="back-link">← 새 주문 만들기</a>
+      <h1>☕ 텟어텟</h1>
+      <div id="deadlineTimer" class="deadline-timer"></div>
+      <a href="https://naver.me/xucpy8bD" target="_blank" class="menu-link">📋 네이버 메뉴 보기</a>
+    </header>
+
+    <main>
+      <!-- 주문 입력 -->
+      <section class="order-form-section">
+        <div class="form-group">
+          <label for="nickname">닉네임</label>
+          <input type="text" id="nickname" placeholder="이름" required>
+        </div>
+
+        <!-- 메뉴 선택 -->
+        <div class="menu-selector">
+          <div class="category-tabs" id="categoryTabs"></div>
+          <div class="menu-items" id="menuItems"></div>
+        </div>
+
+        <!-- 선택된 메뉴 표시 -->
+        <div id="selectedMenu" class="selected-menu hidden">
+          <div class="selected-info">
+            <span id="selectedName"></span>
+            <span id="selectedPrice"></span>
+          </div>
+          <div class="menu-options" id="menuOptions"></div>
+        </div>
+
+        <button type="button" id="addOrderBtn" class="btn btn-primary" disabled>+ 추가하기</button>
+      </section>
+
+      <!-- 주문 목록 -->
+      <section class="order-list-section">
+        <div class="view-toggle-header">
+          <h2>📋 주문 목록</h2>
+          <div class="view-toggle">
+            <button class="view-btn active" onclick="setViewMode('list')" data-view="list">목록</button>
+            <button class="view-btn" onclick="setViewMode('menu')" data-view="menu">메뉴별</button>
+            <button class="view-btn" onclick="setViewMode('person')" data-view="person">사람별</button>
+          </div>
+        </div>
+        <ul id="orderList" class="order-list"></ul>
+        <p id="emptyMessage" class="empty-message">아직 주문이 없습니다</p>
+      </section>
+
+      <!-- 합계 -->
+      <section class="summary-section">
+        <div class="summary">
+          <div class="summary-row">
+            <span>총 인원</span>
+            <span id="totalPeople">0명</span>
+          </div>
+          <div class="summary-row">
+            <span>총 금액</span>
+            <span id="totalPrice">0원</span>
+          </div>
+          <div class="summary-row discount-row">
+            <span>패파할인 시 (-1,500원/잔)</span>
+            <span id="discountPrice">0원</span>
+          </div>
+          <div class="summary-row highlight">
+            <span>1인당</span>
+            <span id="perPerson">0원</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 결제자 룰렛 -->
+      <section class="roulette-section">
+        <button class="btn btn-roulette" onclick="startRoulette()">🎰 결제자 뽑기</button>
+        <div id="rouletteResult" class="roulette-result hidden">
+          <div class="roulette-winner">
+            <span class="winner-label">오늘의 결제자</span>
+            <span id="winnerName" class="winner-name"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 방 폭파 -->
+      <section class="destroy-section">
+        <button class="btn btn-destroy" onclick="destroyOrder()">💣 주문 폭파하기</button>
+      </section>
+    </main>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- 폭파된 방 화면 -->
+  <div id="destroyedView" class="destroyed-view hidden">
+    <div class="destroyed-content">
+      <div class="destroyed-icon">💥</div>
+      <h1>폭파된 주문입니다</h1>
+      <p>이 주문은 삭제되었습니다</p>
+      <a href="/" class="btn btn-primary">새 주문 만들기</a>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+  <script src="js/firebase-config.js?v=2"></script>
+  <script src="js/menu-data.js?v=2"></script>
+  <script src="js/order.js?v=3"></script>
+</body>
+</html>
