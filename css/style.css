@@ -74,6 +74,25 @@ header h1 {
   border-color: var(--primary);
 }
 
+.form-group input.input-error {
+  border-color: var(--danger);
+}
+
+.form-group input.input-error:focus {
+  border-color: var(--danger);
+}
+
+.error-message {
+  color: var(--danger);
+  font-size: 0.8rem;
+  margin-top: 4px;
+  display: none;
+}
+
+.error-message.visible {
+  display: block;
+}
+
 /* Deadline Options */
 .deadline-options {
   display: flex;
@@ -637,14 +656,14 @@ footer {
 
 .btn-destroy {
   background: transparent;
-  color: var(--danger);
-  border: 1px solid var(--danger);
+  color: var(--primary);
+  border: 1px solid var(--primary);
   opacity: 0.6;
   font-size: 0.9rem;
 }
 
 .btn-destroy:hover {
-  background: var(--danger);
+  background: var(--primary);
   color: white;
   opacity: 1;
 }
@@ -689,6 +708,227 @@ footer {
   display: inline-block;
   padding: 12px 32px;
   text-decoration: none;
+}
+
+/* Recent Orders on Main */
+.recent-orders-section {
+  margin-top: 32px;
+}
+
+.recent-orders-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.recent-orders-header h2 {
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.history-link-btn {
+  color: var(--text-light);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.history-link-btn:hover {
+  color: var(--primary);
+}
+
+.recent-orders {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.recent-order-card {
+  display: block;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.2s;
+}
+
+.recent-order-card:hover {
+  border-color: var(--primary);
+}
+
+.recent-order-card.active {
+  border-color: #4caf50;
+  background: #f9fef9;
+}
+
+.recent-order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.recent-order-date {
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+.recent-order-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #2e7d32;
+  background: #e8f5e9;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.recent-order-badge.closed {
+  color: var(--text-light);
+  background: var(--border);
+}
+
+.recent-order-participants {
+  font-size: 0.85rem;
+  color: var(--text);
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.recent-order-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.recent-order-people {
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+.recent-order-price {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* History Page */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.history-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+}
+
+.history-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.history-date {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.history-status {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--border);
+  color: var(--text-light);
+}
+
+.history-status.active {
+  background: #e8f5e9;
+  color: var(--success);
+}
+
+.history-participants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.participant-tag {
+  background: #f3e8ff;
+  color: #7c3aed;
+  font-size: 0.8rem;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.history-menus {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-bottom: 12px;
+}
+
+.history-menu-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--text-light);
+  padding: 2px 0;
+}
+
+.menu-qty {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.history-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-bottom: 10px;
+}
+
+.history-summary {
+  display: flex;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+.history-total {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.history-winner {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.history-link {
+  display: block;
+  text-align: center;
+  color: var(--primary);
+  font-size: 0.85rem;
+  text-decoration: none;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.history-link:hover {
+  text-decoration: underline;
 }
 
 /* Utilities */

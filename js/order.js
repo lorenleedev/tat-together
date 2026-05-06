@@ -7,6 +7,8 @@ let deadlineInterval = null;
 let selectedMenuItem = null;
 let selectedOptions = { temperature: null, decaf: false, oatMilk: false };
 let currentCategory = 'coffee';
+let lastRouletteTime = null;
+let rouletteInProgress = false;
 
 document.addEventListener('DOMContentLoaded', () => {
   const params = new URLSearchParams(window.location.search);
@@ -22,9 +24,15 @@ document.addEventListener('DOMContentLoaded', () => {
   loadNickname();
   loadOrderInfo();
   listenToOrders();
+  listenToRoulette();
   initMenuSelector();
 
   document.getElementById('addOrderBtn').addEventListener('click', handleAddOrder);
+
+  document.getElementById('nickname').addEventListener('input', function () {
+    this.classList.remove('input-error');
+    document.getElementById('nicknameError').classList.remove('visible');
+  });
 });
 
 // 메뉴 선택기 초기화
@@ -308,12 +316,19 @@ function listenToOrders() {
 
 // 주문 추가
 async function handleAddOrder() {
-  const nickname = document.getElementById('nickname').value.trim();
+  const nicknameInput = document.getElementById('nickname');
+  const nicknameError = document.getElementById('nicknameError');
+  const nickname = nicknameInput.value.trim();
 
   if (!nickname) {
-    alert('닉네임을 입력해주세요.');
+    nicknameInput.classList.add('input-error');
+    nicknameError.classList.add('visible');
+    nicknameInput.focus();
     return;
   }
+
+  nicknameInput.classList.remove('input-error');
+  nicknameError.classList.remove('visible');
 
   if (!selectedMenuItem) {
     alert('메뉴를 선택해주세요.');
@@ -353,6 +368,7 @@ async function handleAddOrder() {
     // 선택 초기화
     selectedMenuItem = null;
     selectedOptions = { temperature: null, decaf: false, oatMilk: false };
+    document.getElementById('nickname').value = '';
     document.getElementById('selectedMenu').classList.add('hidden');
     document.querySelectorAll('.menu-item').forEach(el => el.classList.remove('selected'));
     document.getElementById('addOrderBtn').disabled = true;
@@ -527,23 +543,42 @@ function escapeHtml(text) {
   return div.innerHTML;
 }
 
-// 결제자 룰렛
-async function startRoulette() {
-  const snapshot = await database.ref(`orders/${orderId}/items`).once('value');
-  const items = snapshot.val();
+// 결제자 룰렛 - 실시간 공유
+function listenToRoulette() {
+  database.ref(`orders/${orderId}/roulette`).once('value', (initialSnapshot) => {
+    const initialData = initialSnapshot.val();
+    if (initialData && initialData.startedAt) {
+      lastRouletteTime = initialData.startedAt;
+      // 이전 결과를 애니메이션 없이 표시
+      showRouletteResult(initialData.winner);
+    } else {
+      lastRouletteTime = 0;
+    }
 
-  if (!items || Object.keys(items).length === 0) {
-    alert('주문이 없습니다!');
-    return;
-  }
+    // 실시간 리스닝 시작
+    database.ref(`orders/${orderId}/roulette`).on('value', (snapshot) => {
+      const data = snapshot.val();
+      if (!data || !data.startedAt) return;
 
-  // 중복 제거한 참여자 목록
-  const participants = [...new Set(Object.values(items).map(item => item.nickname))];
+      if (data.startedAt > lastRouletteTime) {
+        lastRouletteTime = data.startedAt;
+        playRouletteAnimation(data.participants, data.winner);
+      }
+    });
+  });
+}
 
-  if (participants.length < 2) {
-    alert('참여자가 2명 이상이어야 합니다!');
-    return;
-  }
+// 이전 결과 표시 (페이지 로드 시)
+function showRouletteResult(winner) {
+  const resultEl = document.getElementById('rouletteResult');
+  const winnerEl = document.getElementById('winnerName');
+  resultEl.classList.remove('hidden');
+  winnerEl.textContent = `🎉 ${winner} 🎉`;
+}
+
+// 룰렛 애니메이션 (모든 클라이언트에서 동기 실행)
+function playRouletteAnimation(participants, winner) {
+  rouletteInProgress = true;
 
   const btn = document.querySelector('.btn-roulette');
   const resultEl = document.getElementById('rouletteResult');
@@ -553,7 +588,6 @@ async function startRoulette() {
   resultEl.classList.remove('hidden');
   winnerEl.classList.add('roulette-spinning');
 
-  // 룰렛 돌리기 효과
   let count = 0;
   const totalSpins = 20 + Math.floor(Math.random() * 10);
   const spinInterval = setInterval(() => {
@@ -563,17 +597,41 @@ async function startRoulette() {
 
     if (count >= totalSpins) {
       clearInterval(spinInterval);
-
-      // 최종 당첨자
-      const winner = participants[Math.floor(Math.random() * participants.length)];
       winnerEl.textContent = `🎉 ${winner} 🎉`;
       winnerEl.classList.remove('roulette-spinning');
       btn.disabled = false;
-
-      // Confetti 효과
+      rouletteInProgress = false;
       launchConfetti();
     }
   }, 100);
+}
+
+// 결제자 뽑기 버튼 클릭 → Firebase에 저장 → 모든 클라이언트에서 애니메이션
+async function startRoulette() {
+  if (rouletteInProgress) return;
+
+  const snapshot = await database.ref(`orders/${orderId}/items`).once('value');
+  const items = snapshot.val();
+
+  if (!items || Object.keys(items).length === 0) {
+    alert('주문이 없습니다!');
+    return;
+  }
+
+  const participants = [...new Set(Object.values(items).map(item => item.nickname))];
+
+  if (participants.length < 2) {
+    alert('참여자가 2명 이상이어야 합니다!');
+    return;
+  }
+
+  const winner = participants[Math.floor(Math.random() * participants.length)];
+
+  await database.ref(`orders/${orderId}/roulette`).set({
+    participants,
+    winner,
+    startedAt: Date.now()
+  });
 }
 
 // Confetti 효과 - 화면 전체에서 폭발

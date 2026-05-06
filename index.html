@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>텟어텟 - 함께 주문하기</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
   <div class="container">
@@ -31,9 +31,13 @@
       </form>
     </main>
 
-    <footer>
-      <p>텟어텟 강남점 주문 모으기</p>
-    </footer>
+    <section class="recent-orders-section">
+      <div class="recent-orders-header">
+        <h2>최근 주문</h2>
+        <a href="history.html" class="history-link-btn">전체보기 →</a>
+      </div>
+      <div id="recentOrders" class="recent-orders"></div>
+    </section>
   </div>
 
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>

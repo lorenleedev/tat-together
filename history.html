@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>텟어텟 - 주문 히스토리</title>
+  <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+  <div class="container">
+    <header class="order-header">
+      <a href="/" class="back-link">← 새 주문 만들기</a>
+      <h1>☕ 텟어텟</h1>
+      <p class="subtitle">주문 히스토리</p>
+    </header>
+
+    <main>
+      <div id="historyList" class="history-list"></div>
+      <p id="emptyHistory" class="empty-message hidden">주문 히스토리가 없습니다</p>
+      <p id="loadingHistory" class="empty-message">불러오는 중...</p>
+    </main>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/history.js?v=1"></script>
+</body>
+</html>
