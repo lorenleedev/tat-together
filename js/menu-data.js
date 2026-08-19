@@ -40,17 +40,17 @@ const MENU_DATA = {
       { name: '호지차 라떼', price: 6300, options: 'HOT/ICE' },
       { name: '초코 라떼', price: 6000, options: 'HOT/ICE' },
       { name: '복숭아 자두 에이드', price: 6000, options: 'ICE' },
-      { name: '애플 알로에 에이드', price: 6000, options: 'ICE' },
-      { name: '히비스커스 레모네이드', price: 6000, options: 'ICE' }
+      { name: '청귤 청포도 에이드', price: 6000, options: 'ICE' },
+      { name: '히비스커스 레몬에이드', price: 6000, options: 'ICE' }
     ]
   },
   seasonal: {
     name: 'Seasonal',
     note: 'ICE ONLY',
     items: [
-      { name: '체리 요거트', price: 6500, options: 'ICE' },
-      { name: '블루베리 요거트', price: 6500, options: 'ICE' },
-      { name: '청포도 요거트', price: 6500, options: 'ICE' }
+      { name: '수박 스무디', price: 6500, options: 'ICE' },
+      { name: '매실 토마토 마리네이드', price: 6500, options: 'ICE' },
+      { name: '흑당 미숫가루 라떼', price: 6500, options: 'ICE' }
     ]
   }
 };
