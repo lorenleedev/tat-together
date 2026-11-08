@@ -88,9 +88,11 @@ function selectMenuItem(item, element) {
   selectedMenuItem = item;
   selectedOptions = { temperature: null, decaf: false, oatMilk: false };
 
-  // ICE만 가능한 메뉴는 자동 선택
+  // 온도가 하나로 고정된 메뉴는 자동 선택
   if (item.options === 'ICE') {
     selectedOptions.temperature = 'ICE';
+  } else if (item.options === 'HOT') {
+    selectedOptions.temperature = 'HOT';
   }
 
   // 선택 정보 표시
@@ -145,6 +147,11 @@ function renderOptions(item) {
     iceOnly.className = 'temp-notice';
     iceOnly.textContent = '🧊 ICE ONLY';
     container.appendChild(iceOnly);
+  } else if (item.options === 'HOT') {
+    const hotOnly = document.createElement('div');
+    hotOnly.className = 'temp-notice';
+    hotOnly.textContent = '🔥 HOT ONLY';
+    container.appendChild(hotOnly);
   }
 
   // 추가 옵션 컨테이너
